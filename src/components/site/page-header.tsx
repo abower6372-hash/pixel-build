@@ -7,12 +7,12 @@ export default function PageHeader({
   eyebrow,
   title,
   body,
-  imageSrc,
+  imageSrc = "/media/accent-grid.webp",
 }: {
   eyebrow: string;
   title: string;
   body: string;
-  imageSrc: string;
+  imageSrc?: string;
 }) {
   return (
     <section className="relative overflow-hidden border-b border-white/10">
@@ -22,7 +22,7 @@ export default function PageHeader({
           alt=""
           fill
           sizes="100vw"
-          className="object-cover object-center opacity-25"
+          className="object-cover object-center opacity-60"
           priority
         />
         <div className="absolute inset-0 bg-gradient-to-b from-background/60 via-background/85 to-background" />

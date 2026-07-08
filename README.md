@@ -5,10 +5,11 @@ Marketing site for Pixel Build — professional websites for local businesses, b
 - **Phone:** (818) 404-8301
 - **Email:** mexkor00@gmail.com
 - **Hours:** 9AM–5PM, Monday–Sunday
+- **Live:** https://pixel-build.vercel.app
 
 ## Stack
 
-- Next.js 16 (App Router, TypeScript)
+- Next.js 16 (App Router, TypeScript, Turbopack)
 - Tailwind CSS v4
 - shadcn/ui (Base UI primitives)
 - Framer Motion
@@ -17,15 +18,21 @@ Marketing site for Pixel Build — professional websites for local businesses, b
 ## Structure
 
 ```
+content/            research log (build notes, fallbacks)
 src/
-  app/            routes: / (home), /services, /contact
+  app/              routes: / (home), /services, /contact
+                    + sitemap.ts, robots.ts, not-found.tsx
   components/
-    ui/           shadcn components + scroll-expansion-hero
-    sections/     page sections (about, services, portfolio, contact form, process)
-    site/         navbar, footer, page header, scroll-reveal helpers
-  lib/            utils
-public/           static assets
+    ui/             shadcn/Base UI primitives
+    sections/       hero, about, services, portfolio, process, faq, contact
+    site/           navbar, footer, page header, scroll-reveal helpers
+  content/          copy.ts — all site copy in one place
+  lib/              site-config.ts (public business info), utils
+public/media/       generated hero + accent visuals (webp)
 ```
+
+All public business info lives in `src/lib/site-config.ts`; all copy in
+`src/content/copy.ts`. Import from those — never hardcode.
 
 ## Getting Started
 
@@ -42,7 +49,7 @@ Copy `.env.example` to `.env.local` and fill in:
 
 | Variable | Description |
 |---|---|
-| `NEXT_PUBLIC_FORMSPREE_ENDPOINT` | Formspree form endpoint for the `/contact` page form. Sign up at [formspree.io](https://formspree.io), create a form, and paste its endpoint (e.g. `https://formspree.io/f/xyzabc123`). Without it, the contact form shows an error and falls back to phone/email. |
+| `NEXT_PUBLIC_FORMSPREE_ID` | *(Optional)* Formspree form ID for the `/contact` form (the part after `/f/`). Without it, the form falls back to opening a prefilled email. |
 
 `.env.local` is git-ignored and never committed.
 

@@ -7,10 +7,14 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { siteConfig } from "@/lib/site-config";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
-const FORMSPREE_ENDPOINT = process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT ?? "";
+const FORMSPREE_ID = process.env.NEXT_PUBLIC_FORMSPREE_ID ?? "";
+const FORMSPREE_ENDPOINT = FORMSPREE_ID
+  ? `https://formspree.io/f/${FORMSPREE_ID}`
+  : "";
 
 export default function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
@@ -18,13 +22,26 @@ export default function ContactForm() {
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
+    const form = e.currentTarget;
+    const data = new FormData(form);
+
+    // Fallback path: no Formspree configured → open a prefilled email.
     if (!FORMSPREE_ENDPOINT) {
-      setStatus("error");
+      const name = String(data.get("name") ?? "");
+      const email = String(data.get("email") ?? "");
+      const business = String(data.get("business") ?? "");
+      const phone = String(data.get("phone") ?? "");
+      const message = String(data.get("message") ?? "");
+      const subject = encodeURIComponent(
+        `New project inquiry${business ? ` — ${business}` : ""}`
+      );
+      const body = encodeURIComponent(
+        `Name: ${name}\nEmail: ${email}\nBusiness: ${business}\nPhone: ${phone}\n\n${message}`
+      );
+      window.location.href = `${siteConfig.email.href}?subject=${subject}&body=${body}`;
       return;
     }
 
-    const form = e.currentTarget;
-    const data = new FormData(form);
     setStatus("submitting");
 
     try {
@@ -150,12 +167,12 @@ export default function ContactForm() {
           >
             <AlertCircle className="size-4 shrink-0" aria-hidden="true" />
             Something went wrong sending your message. Please call{" "}
-            <a href="tel:+18184048301" className="underline">
-              (818) 404-8301
+            <a href={siteConfig.phone.href} className="underline">
+              {siteConfig.phone.display}
             </a>{" "}
             or email{" "}
-            <a href="mailto:mexkor00@gmail.com" className="underline">
-              mexkor00@gmail.com
+            <a href={siteConfig.email.href} className="underline">
+              {siteConfig.email.display}
             </a>{" "}
             instead.
           </motion.p>

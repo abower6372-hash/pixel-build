@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Mail, Phone, Clock } from "lucide-react";
+import { Mail, Phone, Clock, MapPin } from "lucide-react";
+import { siteConfig } from "@/lib/site-config";
 
 export default function Footer() {
   return (
@@ -11,8 +12,11 @@ export default function Footer() {
               Pixel<span className="text-gradient">Build</span>
             </span>
             <p className="mt-3 max-w-xs text-sm text-muted-foreground">
-              We build professional websites for local businesses fast and
-              autonomously.
+              {siteConfig.shortDescription}
+            </p>
+            <p className="mt-4 flex items-center gap-2 text-xs text-muted-foreground">
+              <MapPin className="size-3.5 text-accent" aria-hidden="true" />
+              {siteConfig.location}
             </p>
           </div>
 
@@ -21,22 +25,19 @@ export default function Footer() {
             <ul className="mt-3 space-y-2 text-muted-foreground">
               <li className="flex items-center gap-2">
                 <Phone className="size-4 text-accent" aria-hidden="true" />
-                <a href="tel:+18184048301" className="hover:text-foreground">
-                  (818) 404-8301
+                <a href={siteConfig.phone.href} className="hover:text-foreground">
+                  {siteConfig.phone.display}
                 </a>
               </li>
               <li className="flex items-center gap-2">
                 <Mail className="size-4 text-accent" aria-hidden="true" />
-                <a
-                  href="mailto:mexkor00@gmail.com"
-                  className="hover:text-foreground"
-                >
-                  mexkor00@gmail.com
+                <a href={siteConfig.email.href} className="hover:text-foreground">
+                  {siteConfig.email.display}
                 </a>
               </li>
               <li className="flex items-center gap-2">
                 <Clock className="size-4 text-accent" aria-hidden="true" />
-                9AM–5PM, Monday–Sunday
+                {siteConfig.hours.display}
               </li>
             </ul>
           </div>
@@ -64,7 +65,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-10 border-t border-white/10 pt-6 text-xs text-muted-foreground">
-          © {new Date().getFullYear()} Pixel Build. All rights reserved.
+          © {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
         </div>
       </div>
     </footer>

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { siteConfig } from "@/lib/site-config";
 
 const links = [
   { href: "/", label: "Home" },
@@ -50,11 +51,11 @@ export default function Navbar() {
 
         <div className="hidden items-center gap-4 md:flex">
           <a
-            href="tel:+18184048301"
+            href={siteConfig.phone.href}
             className="flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground"
           >
             <Phone className="size-3.5" aria-hidden="true" />
-            (818) 404-8301
+            {siteConfig.phone.display}
           </a>
           <Button
             render={<Link href="/contact" />}
@@ -79,11 +80,11 @@ export default function Navbar() {
       <AnimatePresence>
         {open && (
           <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.25, ease: "easeInOut" }}
-            className="overflow-hidden border-b border-white/10 bg-background/95 backdrop-blur-xl md:hidden"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2, ease: "easeOut" }}
+            className="origin-top overflow-hidden border-b border-white/10 bg-background/95 backdrop-blur-xl md:hidden"
           >
             <div className="flex flex-col gap-1 px-6 py-4">
               {links.map((link) => (
@@ -97,11 +98,11 @@ export default function Navbar() {
                 </Link>
               ))}
               <a
-                href="tel:+18184048301"
+                href={siteConfig.phone.href}
                 className="flex items-center gap-2 rounded-lg px-3 py-3 text-base font-medium text-muted-foreground hover:bg-white/5 hover:text-foreground"
               >
                 <Phone className="size-4" aria-hidden="true" />
-                (818) 404-8301
+                {siteConfig.phone.display}
               </a>
               <Button
                 render={<Link href="/contact" onClick={() => setOpen(false)} />}
